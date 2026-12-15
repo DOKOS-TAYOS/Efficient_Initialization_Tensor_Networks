@@ -15,7 +15,7 @@ We present two algorithms to initialize layers of tensorized neural networks and
 ## Contents
 
 * `Efficient_Finite_Initialization_for_Tensorized_Neural_Networks.pdf`: Preprint of the published paper.
-* `TN_Normalizer.ipynb`: Jupyter notebook with a full implementation of the proposed initialization methods.
+* `tensor_network_normalizer.ipynb`: Jupyter notebook with a full implementation of the proposed initialization methods.
 * `figures/`: Directory containing all illustrative figures from the paper.
 
 ## Main Features
@@ -28,21 +28,102 @@ We present two algorithms to initialize layers of tensorized neural networks and
 
 ## Installation & Requirements
 
-Install required Python packages:
+This is research code frozen during manuscript review (see [maintenance](MAINTENANCE.md)).
+The following instructions clarify the existing implementation without changing
+the algorithms or the original results. The linked hosted demo has not been
+independently checked for availability.
 
-```bash
-pip install numpy tensorkrowch torch
+### Install from source
+
+Use Git and Python 3.12 (the version used by the existing CI matrix).
+From a parent directory for a fresh checkout, use Windows PowerShell:
+
+```powershell
+git clone https://github.com/DOKOS-TAYOS/Efficient_Initialization_Tensor_Networks.git
+cd Efficient_Initialization_Tensor_Networks
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-Then, open and run the notebook:
+Linux/Bash:
 
 ```bash
-jupyter notebook TN_Normalizer.ipynb
+git clone https://github.com/DOKOS-TAYOS/Efficient_Initialization_Tensor_Networks.git
+cd Efficient_Initialization_Tensor_Networks
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
 ```
 
-## Usage
+Stop if installation fails. The requirements file describes the current
+checkout, not a fully locked historical experiment environment. PyTorch
+wheel availability and CPU/GPU compatibility depend on your platform;
+consult its installation documentation if needed. Do not silently relax the
+repository requirements to reproduce published measurements.
 
-The notebook provides modular functions to initialize and normalize tensor networks. You can use the `normalize_tensor_network()` function to apply the Frobenius or linear norm-based algorithm depending on your network type.
+### Run the local interactive demo
+
+From the checkout root and installed environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+```bash
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open the local URL printed by Streamlit (normally http://localhost:8501).
+Select MPS, keep dimensions and node count small, choose a fixed seed and
+the normalization method, then press Initialize Layer. Inspect the reported
+step count, elapsed time and plots. This is a functional demonstration,
+not a new scaling experiment or reproduction of every figure. Stop the
+server with Ctrl+C.
+
+### Open the research notebook
+
+Install Jupyter separately into the prepared environment, then open the
+actual notebook from the root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install notebook
+.\.venv\Scripts\python.exe -m notebook tensor_network_normalizer.ipynb
+```
+
+```bash
+.venv/bin/python -m pip install notebook
+.venv/bin/python -m notebook tensor_network_normalizer.ipynb
+```
+
+Use that environment as the notebook kernel. Read the cells in order and
+start with a small example before running any scaling measurements. Keep
+the original notebook and figure files unchanged; use a separate copy for
+new experiments. Close the server with Ctrl+C when finished.
+
+## Usage and verification
+
+The notebook contains the research examples; the local app uses the MPS and
+MPO classes in normalizer_module.py, including the TN_general.normalize
+method. The app exposes initialization and norm controls without requiring
+a separate notebook session.
+
+For readiness tests, install requirements-dev.txt instead of changing the
+existing dependencies and run the test suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q
+```
+
+The commands are checked against the repository paths, manifests and CI
+configuration; a fresh installation and interactive notebook/app run remain
+unverified by this documentation change.
 
 ## Citation
 
